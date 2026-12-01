@@ -53,7 +53,18 @@ export const conference = {
       "Transport routes, recommended hotels and booking information will be announced.",
     visa: "Visa guidance and invitation letter procedures will be announced.",
   },
-  organizers: [] as Organization[],
+  organizers: [
+    {
+      name: "The University of Hong Kong",
+      role: "Organizer",
+      logo: "/images/hku-logo.svg",
+    },
+    {
+      name: "Academy of Interdisciplinary Studies, HKUST",
+      role: "Organizer",
+      logo: "/images/hkust-ais-logo.webp",
+    },
+  ] as Organization[],
   committee: [] as CommitteeMember[],
   sponsors: [] as Organization[],
 };
