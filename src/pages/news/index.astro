@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import NewsList from "../../components/NewsList.astro";
+import { conference } from "../../data/conference";
+import { publishedNews } from "../../lib/news";
+const entries = await publishedNews();
+---
+
+<BaseLayout
+  title={`News · ${conference.name}`}
+  description={`Latest announcements from ${conference.name}.`}
+>
+  <div class="container page-shell">
+    <div class="reading-width">
+      <h1>News</h1>
+      <span class="accent-rule" aria-hidden="true"></span>
+      <NewsList entries={entries} />
+    </div>
+  </div>
+</BaseLayout>

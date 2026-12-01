@@ -1,0 +1,41 @@
+---
+import { conference } from "../data/conference";
+import SectionHeading from "./SectionHeading.astro";
+---
+
+<section class="section about-section" id="about" aria-labelledby="about-title">
+  <div class="container">
+    <SectionHeading
+      title={`About ${conference.name.replace("Pacific Graphics", "PG")}`}
+      id="about-title"
+    />
+    <p class="about-copy">
+      Pacific Graphics is the annual flagship conference of the Asia Graphics
+      Association, bringing together researchers, developers and practitioners
+      from the Pacific Rim and around the world. The conference provides an
+      international forum for sharing advances in computer graphics and its
+      applications, discussing emerging research challenges and exchanging ideas
+      across the community.
+    </p>
+  </div>
+</section>
+
+<style>
+  .about-section {
+    background: #0c242d;
+    padding-block: 76px 84px;
+  }
+  .about-section :global(.section-heading) {
+    margin-bottom: 32px;
+  }
+  .about-copy {
+    font-size: clamp(18px, 1.6vw, 23px);
+    line-height: 1.65;
+    color: #d4e5e7;
+  }
+  @media (max-width: 767px) {
+    .about-section {
+      padding-block: 54px 60px;
+    }
+  }
+</style>

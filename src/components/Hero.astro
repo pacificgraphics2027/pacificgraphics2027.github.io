@@ -1,0 +1,225 @@
+---
+import { sitePath } from "../lib/site-path";
+import { conference } from "../data/conference";
+import { conferenceDates } from "../lib/dates";
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <img
+    class="hero-art"
+    src={sitePath(conference.artwork.src)}
+    width={conference.artwork.width}
+    height={conference.artwork.height}
+    alt=""
+    fetchpriority="high"
+  />
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <h1 id="hero-title" translate="no">
+        {conference.name.replace(String(conference.year), "").trim()}{" "}
+        <span class="title-year">{conference.year}</span>
+      </h1>
+      <p class="hero-date">
+        {conference.city} ·{" "}
+        {conferenceDates() ?? "Conference dates to be announced"}
+      </p>
+      <div
+        class="countdown"
+        data-start-date={conference.startDate}
+        data-end-date={conference.endDate}
+        data-time-zone={conference.timeZone}
+        hidden
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <p class="countdown-label">Conference starts in</p>
+        <p class="countdown-value">
+          <strong data-days></strong>
+          <span data-status>days</span>
+        </p>
+      </div>
+      <p class="hero-venue">
+        {conference.venue ?? "Venue details to be announced."}
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const countdown = document.querySelector<HTMLElement>(".countdown");
+  if (countdown?.dataset.startDate && countdown.dataset.endDate) {
+    const days = countdown.querySelector<HTMLElement>("[data-days]")!;
+    const status = countdown.querySelector<HTMLElement>("[data-status]")!;
+    const label = countdown.querySelector<HTMLElement>(".countdown-label")!;
+    const formatter = new Intl.DateTimeFormat("en-CA", {
+      timeZone: countdown.dataset.timeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    });
+    function updateCountdown() {
+      if (!countdown) return;
+      const parts = formatter.formatToParts(new Date());
+      const part = (type: string) =>
+        parts.find((item) => item.type === type)!.value;
+      const today = `${part("year")}-${part("month")}-${part("day")}`;
+      const start = countdown.dataset.startDate!;
+      const end = countdown.dataset.endDate!;
+      if (today < start) {
+        const remaining = Math.round(
+          (Date.parse(start) - Date.parse(today)) / 86400000,
+        );
+        const value = new Intl.NumberFormat("en").format(remaining);
+        if (days.textContent !== value) days.textContent = value;
+        days.hidden = false;
+        label.hidden = false;
+        if (label.textContent !== "Conference starts in")
+          label.textContent = "Conference starts in";
+        const unit = remaining === 1 ? "day" : "days";
+        if (status.textContent !== unit) status.textContent = unit;
+      } else {
+        days.hidden = true;
+        label.hidden = true;
+        status.textContent =
+          today <= end
+            ? "The conference is underway"
+            : "Thank you for joining us";
+      }
+      countdown.hidden = false;
+    }
+    updateCountdown();
+    window.setInterval(updateCountdown, 60000);
+    document.addEventListener("visibilitychange", updateCountdown);
+  }
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--background);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, #07191ff2, transparent 78%),
+      linear-gradient(0deg, #07191f, transparent 26%);
+  }
+  .hero-art {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .hero-inner {
+    min-height: 610px;
+    padding-block: 88px 68px;
+  }
+  .hero-copy {
+    max-width: 1120px;
+  }
+  h1 {
+    font-size: clamp(2.25rem, 7.5vw, 6.75rem);
+    line-height: 1;
+    letter-spacing: -0.055em;
+    font-weight: 650;
+    color: var(--heading);
+  }
+  .title-year {
+    color: #8cc9cd;
+  }
+  .hero-date {
+    margin-top: 28px;
+    color: var(--accent-text);
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+  }
+  .hero-venue {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 20px;
+  }
+  .countdown {
+    position: relative;
+    display: inline-block;
+    margin-top: 28px;
+    padding: 20px 24px;
+    border: 1px solid #4d8088;
+    border-radius: 12px;
+    background: linear-gradient(130deg, #15424de8, #0b202ae8);
+    box-shadow:
+      inset 0 1px 0 #b2eff014,
+      0 0 26px #23656d15;
+  }
+  .countdown::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 24px;
+    width: 28px;
+    height: 3px;
+    background: var(--accent);
+  }
+  .countdown-label {
+    font-size: 18px;
+    color: #a9c3cb;
+  }
+  .countdown-value {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-top: 6px;
+  }
+  .countdown-value strong {
+    font-size: 62px;
+    line-height: 1.1;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--heading);
+  }
+  .countdown-value span {
+    color: var(--primary);
+    font-size: 22px;
+  }
+  @media (max-width: 767px) {
+    .hero-inner {
+      min-height: 650px;
+      padding-block: 56px 198px;
+    }
+    .hero-art {
+      object-position: 70% center;
+    }
+    .hero::after {
+      background: linear-gradient(
+        180deg,
+        #07191f 5%,
+        #07191fe8 62%,
+        #07191f00 82%,
+        #07191f
+      );
+    }
+    h1 {
+      font-size: clamp(3rem, 16.8vw, 5.5rem);
+    }
+    .title-year {
+      display: block;
+    }
+    .countdown {
+      padding: 14px 20px;
+    }
+    .countdown-value {
+      gap: 12px;
+    }
+    .countdown-value strong {
+      font-size: 52px;
+    }
+  }
+</style>

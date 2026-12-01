@@ -1,0 +1,74 @@
+---
+import { sitePath } from "../lib/site-path";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { conference } from "../data/conference";
+import { deploymentSettings } from "../../config/deployment.mjs";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  article?: boolean;
+}
+const {
+  title = `${conference.name} · ${conference.city}`,
+  description = conference.description,
+  noindex = false,
+  article = false,
+} = Astro.props;
+const deployment = deploymentSettings();
+const canonical =
+  deployment.site && !noindex
+    ? new URL(Astro.url.pathname, deployment.site).href
+    : undefined;
+const shareImage = deployment.site
+  ? new URL(sitePath(conference.artwork.src), deployment.site).href
+  : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#07191f" />
+    <meta
+      name="robots"
+      content={
+        noindex || !deployment.indexable ? "noindex, nofollow" : "index, follow"
+      }
+    />
+    <title>{title}</title>
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href={sitePath("/favicon.svg")} />
+    <meta property="og:type" content={article ? "article" : "website"} />
+    <meta property="og:site_name" content={conference.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {shareImage && <meta property="og:image" content={shareImage} />}
+    {shareImage && (
+      <meta
+        property="og:image:alt"
+        content="Illustration of Hong Kong's harbour skyline"
+      />
+    )}
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

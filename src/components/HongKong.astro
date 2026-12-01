@@ -1,0 +1,145 @@
+---
+import { sitePath } from "../lib/site-path";
+import { conference } from "../data/conference";
+import SectionHeading from "./SectionHeading.astro";
+---
+
+<section
+  class="section hong-kong-section"
+  id="attend"
+  aria-labelledby="attend-title"
+>
+  <div class="container city-grid" id="hong-kong">
+    <div class="city-panel">
+      <img
+        src={sitePath(conference.artwork.src)}
+        width={conference.artwork.width}
+        height={conference.artwork.height}
+        alt="Illustration of Hong Kong's harbour and skyline"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div class="city-copy">
+      <SectionHeading title="Attend in Hong Kong" id="attend-title" />
+      <p>
+        Explore Hong Kong’s harbour skyline, local culture and vibrant
+        neighbourhoods during {conference.name}.
+      </p>
+      <a class="button button-outline visit-button" href={sitePath("/attend/")}>
+        Plan your visit <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hong-kong-section {
+    padding-block: 84px 96px;
+  }
+  .city-grid {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .city-grid::before {
+    content: "";
+    grid-area: 1/1;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      #07191ff5 3%,
+      #07191fd9 32%,
+      #07191f55 58%,
+      transparent 82%
+    );
+  }
+  .city-panel {
+    grid-area: 1/1;
+    width: 100%;
+    height: 440px;
+    min-height: 100%;
+  }
+  .city-panel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .city-copy {
+    grid-area: 1/1;
+    position: relative;
+    z-index: 2;
+    padding: 64px 52px;
+    align-self: center;
+    max-width: 640px;
+  }
+  .city-copy > p {
+    font-size: 18px;
+    max-width: 33ch;
+    margin-top: 26px;
+    color: #c1d6d9;
+  }
+  .visit-button {
+    min-height: 44px;
+    margin-top: 28px;
+    padding: 11px 18px;
+    gap: 20px;
+    font-size: 14px;
+    border-radius: 8px;
+    border-color: #70a8ae;
+    color: var(--heading);
+    background: linear-gradient(115deg, #23656d, #123f49);
+  }
+  .visit-button:hover {
+    background: #2b737b;
+    border-color: #b4e1e3;
+    color: var(--heading);
+  }
+  @media (max-width: 1000px) {
+    .city-copy {
+      padding: 48px 36px;
+      max-width: 480px;
+    }
+    .city-panel {
+      height: 430px;
+    }
+  }
+  @media (max-width: 767px) {
+    .hong-kong-section {
+      padding-block: 56px 64px;
+    }
+    .city-panel {
+      height: 570px;
+    }
+    .city-panel img {
+      object-position: 76% center;
+    }
+    .city-grid::before {
+      background: linear-gradient(
+        180deg,
+        #07191ff5 8%,
+        #07191fdd 38%,
+        #07191f22 75%,
+        #07191f44
+      );
+    }
+    .city-copy {
+      padding: 30px 24px 250px;
+      align-self: start;
+      width: 100%;
+      max-width: none;
+    }
+    .city-copy > p {
+      font-size: 16px;
+      max-width: 31ch;
+      margin-top: 22px;
+    }
+  }
+</style>

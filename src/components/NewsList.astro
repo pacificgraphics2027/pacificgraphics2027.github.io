@@ -1,0 +1,69 @@
+---
+import { sitePath } from "../lib/site-path";
+import type { CollectionEntry } from "astro:content";
+import { formatDate } from "../lib/dates";
+interface Props {
+  entries: CollectionEntry<"news">[];
+}
+const { entries } = Astro.props;
+---
+
+{entries.length ? (
+  <ul class="news-list">
+    {entries.map(({ data }) => (
+      <li>
+        <time datetime={data.publishedDate}>
+          {formatDate(data.publishedDate)}
+        </time>
+        <h3>
+          <a href={sitePath(`/news/${data.slug}/`)}>
+            {data.title}
+            <span aria-hidden="true"> →</span>
+          </a>
+        </h3>
+        <p>{data.summary}</p>
+      </li>
+    ))}
+  </ul>
+) : (
+  <p class="news-empty">Conference announcements will appear here.</p>
+)}
+
+<style>
+  .news-list {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 0;
+  }
+  li {
+    padding-block: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  li:first-child {
+    padding-top: 0;
+  }
+  time {
+    display: block;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  h3 {
+    font-size: 21px;
+  }
+  h3 a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  li p {
+    font-size: 17px;
+    margin-top: 8px;
+  }
+  .news-empty {
+    margin-top: 28px;
+    font-size: clamp(0.9375rem, 4vw, 1.1875rem);
+    letter-spacing: -0.01em;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+</style>

@@ -1,0 +1,53 @@
+---
+import { sitePath } from "../../lib/site-path";
+import { render, type CollectionEntry } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { publishedNews } from "../../lib/news";
+import { formatDate } from "../../lib/dates";
+import { conference } from "../../data/conference";
+
+export async function getStaticPaths() {
+  return (await publishedNews()).map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry },
+  }));
+}
+interface Props {
+  entry: CollectionEntry<"news">;
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<BaseLayout
+  title={`${entry.data.title} · ${conference.name}`}
+  description={entry.data.summary}
+  article
+>
+  <div class="container page-shell">
+    <article class="reading-width">
+      <a class="text-link back-link" href={sitePath("/news/")}>
+        <span aria-hidden="true">←</span> All news
+      </a>
+      <h1>{entry.data.title}</h1>
+      <time datetime={entry.data.publishedDate}>
+        {formatDate(entry.data.publishedDate)}
+      </time>
+      <div class="prose">
+        <Content />
+      </div>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  time {
+    display: block;
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 16px;
+  }
+  .back-link {
+    margin-bottom: 24px;
+  }
+</style>

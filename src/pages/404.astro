@@ -1,0 +1,18 @@
+---
+import { sitePath } from "../lib/site-path";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { conference } from "../data/conference";
+---
+
+<BaseLayout title={`Page not found · ${conference.name}`} noindex>
+  <div class="container page-shell">
+    <p class="fine-print">404</p>
+    <h1>Page not found</h1>
+    <p class="page-intro">
+      The page may have moved, or the address may be incorrect.
+    </p>
+    <a class="text-link" href={sitePath("/")}>
+      Return to home <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</BaseLayout>

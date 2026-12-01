@@ -1,0 +1,185 @@
+---
+import { sitePath } from "../lib/site-path";
+import { conference, committeeRoles } from "../data/conference";
+import SectionHeading from "./SectionHeading.astro";
+const roles = [
+  ...new Set([
+    ...committeeRoles,
+    ...conference.committee.map((member) => member.role),
+  ]),
+];
+---
+
+<section
+  class="section committee-section"
+  id="committee"
+  aria-labelledby="committee-title"
+>
+  <div class="container">
+    <SectionHeading title="Committee" id="committee-title" />
+    <div class="committee-groups">
+      {roles.map((role) => {
+        const members = conference.committee.filter(
+          (member) => member.role === role,
+        );
+        const ipc = role === "International Program Committee";
+        return (
+          <section
+            class:list={[
+              "committee-group",
+              { ipc, "has-members": members.length > 0 },
+            ]}
+            aria-label={role}
+          >
+            <h3>{role}</h3>
+            {members.length ? (
+              <ul class:list={{ "ipc-list": ipc }}>
+                {members.map((member) => (
+                  <li>
+                    <strong>
+                      {member.url ? (
+                        <a href={sitePath(member.url)}>{member.name}</a>
+                      ) : (
+                        member.name
+                      )}
+                    </strong>
+                    <p class="affiliation">{member.affiliation}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="empty-state">To be announced.</p>
+            )}
+          </section>
+        );
+      })}
+    </div>
+    {conference.sponsors.length > 0 && (
+      <section class="sponsors" id="sponsors" aria-labelledby="sponsors-title">
+        <h3 id="sponsors-title">Sponsors &amp; Partnerships</h3>
+        <ul class="sponsor-list">
+          {conference.sponsors.map((org) => (
+            <li>
+              {org.logo && <img src={sitePath(org.logo)} alt="" loading="lazy" />}
+              <strong>
+                {org.url ? <a href={sitePath(org.url)}>{org.name}</a> : org.name}
+              </strong>
+              <p class="affiliation">{org.role}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+</section>
+
+<style>
+  .committee-section :global(.accent-rule) {
+    display: none;
+  }
+
+  .committee-section {
+    padding-block: 0 80px;
+  }
+  .committee-groups {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 32px;
+  }
+  .committee-group {
+    position: relative;
+    min-width: 0;
+    padding: 26px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: linear-gradient(140deg, #132f3b, #0e232d);
+  }
+  .committee-group::before {
+    content: "";
+    display: block;
+    width: 18px;
+    height: 2px;
+    margin-bottom: 20px;
+    background: #71adb3;
+  }
+  .committee-group h3 {
+    color: #a2d1d3;
+    font-size: 20px;
+  }
+  .committee-group.has-members.ipc {
+    grid-column: 1/-1;
+  }
+  ul {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+  }
+  li {
+    overflow-wrap: anywhere;
+  }
+  li + li {
+    margin-top: 20px;
+  }
+  strong {
+    display: block;
+    color: var(--heading);
+    font-size: 18px;
+    font-weight: 600;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .affiliation,
+  .empty-state {
+    font-size: 17px;
+    color: var(--muted);
+  }
+  .affiliation {
+    margin-top: 3px;
+  }
+  .empty-state {
+    margin-top: 16px;
+  }
+  .ipc-list,
+  .sponsor-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 32px;
+  }
+  .ipc-list li,
+  .sponsor-list li {
+    margin-top: 0;
+  }
+  .sponsors {
+    margin-top: 48px;
+    border-top: 1px solid var(--line);
+    padding-top: 36px;
+  }
+  .sponsors img {
+    max-width: 180px;
+    max-height: 90px;
+    object-fit: contain;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 1023px) {
+    .committee-groups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ipc-list,
+    .sponsor-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 767px) {
+    .committee-groups {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .ipc-list,
+    .sponsor-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

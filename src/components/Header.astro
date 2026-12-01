@@ -1,0 +1,171 @@
+---
+import { sitePath } from "../lib/site-path";
+import { conference, navigation } from "../data/conference";
+const path = Astro.url.pathname;
+---
+
+<header class="site-header" id="home">
+  <div class="container header-inner">
+    <a class="brand" href={sitePath("/")} aria-label={`${conference.name} home`}>
+      <img
+        src={sitePath(conference.logo.src)}
+        width={conference.logo.width}
+        height={conference.logo.height}
+        alt={`${conference.name} ${conference.city}`}
+      />
+    </a>
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-navigation"
+      hidden
+    >
+      <span>Menu</span>
+      <span class="menu-icon" aria-hidden="true"></span>
+    </button>
+    <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
+      {navigation.map(({ label, href }) => (
+        <a
+          href={sitePath(href)}
+          aria-current={
+            !href.includes("#") &&
+            (href === "/"
+              ? path === sitePath("/")
+              : path.startsWith(sitePath(href)))
+              ? "page"
+              : undefined
+          }
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<script>
+  import "../scripts/navigation";
+</script>
+
+<style>
+  .site-header {
+    background: var(--background);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+  .header-inner {
+    min-height: var(--header-row-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+  }
+  .brand {
+    display: block;
+    flex: 0 0 210px;
+  }
+  .brand img {
+    width: 210px;
+  }
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    font-size: 18px;
+    line-height: 1.4;
+    color: var(--heading);
+  }
+  .site-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    position: relative;
+    white-space: nowrap;
+  }
+  .site-nav a[aria-current="page"] {
+    font-weight: 700;
+  }
+  .site-nav a[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    height: 2px;
+    bottom: 3px;
+    inset-inline: 0;
+    background: var(--accent);
+  }
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    color: var(--heading);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 8px 12px;
+    cursor: pointer;
+  }
+  .menu-icon {
+    width: 16px;
+    height: 10px;
+    border-block: 1px solid currentColor;
+  }
+  @media (max-width: 1279px) {
+    :global(html:not(.has-site-menu)) .site-header {
+      position: relative;
+    }
+    .menu-toggle:not([hidden]) + .site-nav {
+      position: absolute;
+      inset: 100% 0 auto;
+      max-height: calc(100vh - var(--header-row-height) - 1px);
+      max-height: calc(100dvh - var(--header-row-height) - 1px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background: var(--background);
+      border-bottom: 1px solid var(--line);
+      padding-inline: var(--frame);
+    }
+    .header-inner {
+      flex-wrap: wrap;
+      gap: 0;
+    }
+    .brand {
+      flex-basis: 210px;
+    }
+    .brand img {
+      width: 210px;
+    }
+    .site-nav {
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding-block: 12px 24px;
+    }
+    .site-nav a {
+      padding: 10px 12px;
+      font-size: 20px;
+      white-space: normal;
+    }
+    .site-nav a[aria-current="page"]::after {
+      width: 36px;
+      left: 12px;
+      right: auto;
+    }
+  }
+  @media (max-width: 767px) {
+    .brand {
+      flex-basis: min(190px, 55%);
+    }
+    .brand img {
+      width: 190px;
+    }
+    .menu-toggle {
+      font-size: 17px;
+      gap: 9px;
+    }
+  }
+</style>
