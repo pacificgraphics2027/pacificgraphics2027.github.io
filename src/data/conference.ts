@@ -21,13 +21,10 @@ export const committeeRoles = [
   "International Program Committee",
 ] as const;
 
-// Submission deadlines are design placeholders adapted from PG2025.
-// Reference: https://pg2025.nccu.edu.tw/
 export const conference = {
   name: "Pacific Graphics 2027",
   year: 2027,
   city: "Hong Kong",
-  placeholderDates: true,
   startDate: "2027-10-10" as string | null, // YYYY-MM-DD, paired with endDate
   timeZone: "Asia/Hong_Kong",
   endDate: "2027-10-13" as string | null,
@@ -38,12 +35,12 @@ export const conference = {
     "Pacific Graphics 2027 in Hong Kong. Conference information, important dates and announcements.",
   logo: { src: "/images/pg2027-logo-color.webp", width: 2809, height: 1127 },
   artwork: { src: "/images/hong-kong-night.webp", width: 1942, height: 809 },
-  deadlinesNote: "All submission deadlines are at 23:59 AoE (UTC−12).",
+  deadlinesNote: null as string | null,
   importantDates: [
-    { label: "Abstract deadline", value: "May 30, 2027" },
-    { label: "Full paper deadline", value: "June 6, 2027" },
-    { label: "Notification", value: "August 8, 2027" },
-    { label: "Camera-ready deadline", value: "August 22, 2027" },
+    { label: "Abstract deadline", value: null },
+    { label: "Full paper deadline", value: null },
+    { label: "Notification", value: null },
+    { label: "Camera-ready deadline", value: null },
   ] as { label: string; value: string | null }[],
   attendance: {
     registration:

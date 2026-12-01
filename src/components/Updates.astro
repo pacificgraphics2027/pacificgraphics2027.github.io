@@ -20,11 +20,13 @@ const dates = [
         {dates.map(({ label, value }) => (
           <div>
             <dt>{label}</dt>
-            <dd>{value ?? "To be announced"}</dd>
+            <dd>{value ?? "to be announced"}</dd>
           </div>
         ))}
       </dl>
-      <p class="fine-print">{conference.deadlinesNote}</p>
+      {conference.deadlinesNote && (
+        <p class="fine-print">{conference.deadlinesNote}</p>
+      )}
     </div>
     <div id="news" class="news-column">
       <SectionHeading title="Latest News" />
